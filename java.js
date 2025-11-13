@@ -1,18 +1,16 @@
-// Массив поддерживающих сообщений
 const messages = [
-    "Ты сильнее, чем думаешь!",
-    "Ты заслуживаешь всего самого лучшего!",
-    "Твоя улыбка - самое ценное!",
-    "Ты справишься с любыми трудностями!",
-    "Ты невероятно талантлива!",
-    "Мир стал лучше с тобой в нём!",
-    "Ты вдохновляешь окружающих!",
-    "Твоё сердце полно доброты!",
-    "Каждый день с тобой - это подарок!",
-    "Ты делаешь этот мир прекраснее!"
+    "ты сильнее, чем думаешь!",
+    "ты заслуживаешь всего самого лучшего!",
+    "твоя улыбка - самое ценное!",
+    "ты справишься с любыми трудностями!",
+    "ты невероятно талантлива!",
+    "мир стал лучше с тобой в нём!",
+    "ты вдохновляешь окружающих!",
+    "твоё сердце полно доброты!",
+    "каждый день с тобой - это подарок!",
+    "ты делаешь этот мир прекраснее!"
 ];
 
-// Создание плавающих сердечек
 function createHearts() {
     const heartsContainer = document.querySelector('.floating-hearts');
     const heartSymbols = ['❤️', '💖', '💕', '💗', '💓', '💞'];
@@ -28,7 +26,6 @@ function createHearts() {
             
             heartsContainer.appendChild(heart);
             
-            // Удаление сердечка после анимации
             setTimeout(() => {
                 heart.remove();
             }, 6000);
@@ -36,7 +33,6 @@ function createHearts() {
     }
 }
 
-// Смена сообщения
 function changeMessage() {
     const messageElement = document.getElementById('mainMessage');
     let currentIndex = 0;
@@ -53,30 +49,63 @@ function changeMessage() {
     }, 3000);
 }
 
-// Анимация объятий
+function setupToggleSupportButton() {
+    const toggleBtn = document.getElementById('toggleSupportBtn');
+    const messagesBlock = document.getElementById('supportMessagesBlock');
+    
+    toggleBtn.addEventListener('click', function() {
+        const isVisible = messagesBlock.classList.toggle('is-visible');
+        
+        if (isVisible) {
+            this.textContent = 'скрыть сообщения 👆';
+        } else {
+            this.textContent = 'показать ещё приятности 👇';
+        }
+    });
+}
+
+function setupAccordion() {
+    const headers = document.querySelectorAll('.accordion-header');
+    
+    headers.forEach(header => {
+        header.addEventListener('click', () => {
+            const targetId = header.getAttribute('data-target');
+            const targetContent = document.getElementById(targetId);
+            
+            if (targetContent) {
+                if (targetContent.classList.contains('is-active')) {
+                    targetContent.classList.remove('is-active');
+                } else {
+                    document.querySelectorAll('.accordion-content.is-active').forEach(content => {
+                        content.classList.remove('is-active');
+                    });
+                    
+                    targetContent.classList.add('is-active');
+                }
+            }
+        });
+    });
+}
+
 function setupHugButton() {
     const hugBtn = document.getElementById('hugBtn');
     
     hugBtn.addEventListener('click', function() {
-        // Анимация кнопки
         this.style.transform = 'scale(0.95)';
-        this.textContent = 'Обнимаю крепко-крепко! 🤗';
+        this.textContent = 'обнимаю крепко крепко 🤗';
         
-        // Создание дополнительных сердечек
         createSpecialHearts();
         
-        // Восстановление кнопки
         setTimeout(() => {
             this.style.transform = 'scale(1)';
         }, 200);
         
         setTimeout(() => {
-            this.textContent = 'Отправить ещё одно объятие 🤗';
+            this.textContent = 'отправить ещё одно объятие 🤗';
         }, 2000);
     });
 }
 
-// Специальные сердечки для объятий
 function createSpecialHearts() {
     const heartsContainer = document.querySelector('.floating-hearts');
     const heartSymbols = ['❤️', '💖', '🤗'];
@@ -100,27 +129,22 @@ function createSpecialHearts() {
     }
 }
 
-// Инициализация при загрузке страницы
 document.addEventListener('DOMContentLoaded', function() {
     createHearts();
     changeMessage();
     setupHugButton();
+    setupToggleSupportButton(); 
+    setupAccordion();
     
-    // Продолжаем создавать сердечки
     setInterval(createHearts, 3000);
-    
-    // Добавляем интерактивность сообщениям поддержки
-    const supportMessages = document.querySelectorAll('.support-messages p');
-    supportMessages.forEach((msg, index) => {
-        msg.style.animationDelay = (index * 0.2) + 's';
-    });
 });
 
-// Добавляем эффект параллакса для фона
 document.addEventListener('mousemove', function(e) {
-    const card = document.querySelector('.card');
-    const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-    const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-    
-    card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    if (window.innerWidth > 600) {
+        const card = document.querySelector('.card');
+        const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+        const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+        
+        card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+    }
 });
