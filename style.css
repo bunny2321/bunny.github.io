@@ -31,6 +31,7 @@ body {
     border: 3px solid #ffb6c1;
     position: relative;
     overflow: hidden;
+    transition: transform 0.1s ease-out; 
 }
 
 .card::before {
@@ -90,24 +91,87 @@ body {
     text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
 }
 
+.support-messages-toggle {
+    margin-bottom: 10px;
+}
+
+.toggle-btn {
+    background: #ffb6c1;
+    color: #d63384;
+    border: 2px solid #ff1493;
+    padding: 8px 15px;
+    font-size: 0.9em;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Comfortaa', cursive;
+}
+
+.toggle-btn:hover {
+    background: #ff69b4;
+    color: white;
+    border-color: #ff69b4;
+}
+
 .support-messages {
     margin: 30px 0;
     font-size: 1.1em;
     color: #555;
     line-height: 1.6;
+    max-height: 0; 
+    overflow: hidden;
+    transition: max-height 0.5s ease-in-out, opacity 0.5s ease;
+    opacity: 0;
 }
 
-.support-messages p {
+.support-messages.is-visible {
+    max-height: 1000px; 
+    opacity: 1;
+}
+
+.accordion-item {
     margin: 10px 0;
-    padding: 10px;
-    background: rgba(255, 182, 193, 0.2);
     border-radius: 10px;
-    transition: transform 0.3s ease;
+    overflow: hidden;
 }
 
-.support-messages p:hover {
-    transform: translateX(10px);
-    background: rgba(255, 182, 193, 0.3);
+.accordion-header {
+    margin: 0;
+    padding: 15px 20px;
+    background: rgba(255, 182, 193, 0.5); 
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    font-weight: 500;
+    color: #d63384;
+    text-align: center;
+    position: relative;
+    user-select: none;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.accordion-header:hover {
+    background: rgba(255, 182, 193, 0.8);
+    transform: translateY(-2px);
+}
+
+.accordion-content {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-in-out, padding 0.4s ease-in-out;
+}
+
+.accordion-content p {
+    margin: 15px 0;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.accordion-content.is-active {
+    max-height: 300px; 
+    padding: 10px 20px 20px;
 }
 
 .hug-btn {
@@ -197,23 +261,73 @@ body {
     }
 }
 
-/* Адаптивность */
-@media (max-width: 768px) {
+@media (max-width: 600px) {
+    body {
+        overflow-y: auto; 
+    }
+    
+    .container {
+        padding: 10px;
+    }
+    
     .card {
-        margin: 20px;
-        padding: 30px 20px;
+        margin: 10px;
+        padding: 20px 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        transform: none !important; 
+        transition: none;
     }
     
     .card-header h1 {
-        font-size: 2em;
+        font-size: 1.8em;
+        margin-bottom: 20px;
     }
     
     .bunny-container {
         flex-direction: column;
-        gap: 10px;
+        gap: 5px;
+        margin: 15px 0;
     }
     
     .bunny {
-        font-size: 2.5em;
+        font-size: 2em;
+    }
+    
+    .message-box {
+        padding: 15px 20px;
+    }
+    
+    .message {
+        font-size: 1.1em;
+    }
+    
+    .support-messages {
+        margin: 20px 0;
+        font-size: 1em;
+    }
+    
+    .hug-btn {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+    
+    .flowers {
+        font-size: 1.5em;
+    }
+    
+    .card-footer p {
+        font-size: 1.2em;
+    }
+    
+    .accordion-header {
+        padding: 12px 15px;
+    }
+    
+    .accordion-content.is-active {
+        padding: 8px 15px 15px;
+    }
+    
+    .accordion-content p {
+        font-size: 0.9em;
     }
 }
